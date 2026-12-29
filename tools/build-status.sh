@@ -15,7 +15,7 @@ set -u
 log="${1:-/root/lumigram_release_build.log}"
 project="${LUMIGRAM_PC_DIR:-/root/lumigram-pc}"
 
-if ps -e -o args= 2>/dev/null | grep -q '[c]make --build out'; then
+if ps -e -o comm= 2>/dev/null | grep -qx 'ninja'; then
 	echo "RUNNING: build is still in progress"
 	echo "log: $log"
 	tail -n 1 "$log" 2>/dev/null

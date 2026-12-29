@@ -84,12 +84,16 @@ PRIVATE
 )
 
 target_include_directories(lumigram_plugins PUBLIC ${src_loc})
+target_precompile_headers(lumigram_plugins PRIVATE $<$<COMPILE_LANGUAGE:CXX,OBJCXX>:${src_loc}/stdafx.h>)
+target_compile_definitions(lumigram_plugins PRIVATE TDESKTOP_API_ID=${TDESKTOP_API_ID} TDESKTOP_API_HASH=${TDESKTOP_API_HASH})
 add_dependencies(lumigram_plugins lumigram_plugin_core_rust)
 
 target_link_libraries(lumigram_plugins PUBLIC
 	lumigram_plugin_core
 	tdesktop::td_ui
 	tdesktop::td_mtproto
+	desktop-app::lib_spellcheck
+	desktop-app::lib_storage
 	desktop-app::lib_tl
 	desktop-app::lib_base
 	desktop-app::lib_ui

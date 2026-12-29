@@ -1,6 +1,8 @@
 #pragma once
 
 #include "ui/layers/box_content.h"
+
+#include <QtWidgets/QVBoxLayout>
 #include "history/history_item.h"
 
 namespace Window {
