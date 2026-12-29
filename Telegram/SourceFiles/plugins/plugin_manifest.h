@@ -1,5 +1,7 @@
 #pragma once
 
+#include "base/basic_types.h"
+
 #include <QtCore/QString>
 #include <QtCore/QStringList>
 #include <vector>

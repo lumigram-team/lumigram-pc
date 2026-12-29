@@ -139,7 +139,7 @@ auto PluginLogger::FormatEntry(const Entry &entry) -> QString {
 		.arg(LevelToString(entry.level))
 		.arg(CategoryToString(entry.category));
 	if (!entry.pluginId.isEmpty()) {
-		result += u"(" + entry.pluginId + u") "_q;
+		result += u"("_q + entry.pluginId + u") "_q;
 	}
 	result += entry.message;
 	if (!entry.stackTrace.isEmpty()) {

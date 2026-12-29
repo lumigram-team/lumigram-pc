@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui/boxes/box_content.h"
+#include "ui/layers/box_content.h"
 #include "history/history_item.h"
 
 namespace Window {
