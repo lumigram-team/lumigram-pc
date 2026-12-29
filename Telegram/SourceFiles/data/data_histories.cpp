@@ -30,6 +30,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "history/view/history_view_element.h"
 #include "core/application.h"
 #include "apiwrap.h"
+#include "lumigram/sith.h"
 
 namespace Data {
 namespace {
@@ -701,6 +702,15 @@ void Histories::sendReadRequest(not_null<History*> history, State &state) {
 	const auto tillId = state.sentReadTill = base::take(state.willReadTill);
 	state.willReadWhen = 0;
 	state.sentReadDone = false;
+	if (Lumigram::Sith::ShouldSuppressRead(history->peer->id)) {
+		DEBUG_LOG(("Reading: hidden by the Dark Side till %1."
+			).arg(tillId.bare));
+		history->setInboxReadTill(tillId);
+		history->validateMonoAndForumUnread(tillId);
+		state.sentReadTill = 0;
+		state.sentReadDone = true;
+		return;
+	}
 	DEBUG_LOG(("Reading: sending request now with till %1."
 		).arg(tillId.bare));
 	sendRequest(history, RequestType::ReadInbox, [=](Fn<void()> finish) {
@@ -1092,6 +1102,7 @@ int Histories::sendPreparedMessage(
 		Fn<PreparedMessage(not_null<History*>, FullReplyTo)> message,
 		Fn<void(const MTPUpdates&, const MTP::Response&)> done,
 		Fn<void(const MTP::Error&, const MTP::Response&)> fail) {
+	Lumigram::Sith::ForceReadOnNextInteraction(history->peer->id);
 	if (isCreatingTopic(history, replyTo.topicRootId)) {
 		const auto id = ++_requestAutoincrement;
 		const auto creatingId = FullMsgId(

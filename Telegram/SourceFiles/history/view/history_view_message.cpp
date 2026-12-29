@@ -48,6 +48,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_forum_topic.h"
 #include "data/data_message_reactions.h"
 #include "lang/lang_keys.h"
+#include "lumigram/sith.h"
 #include "mainwidget.h"
 #include "main/main_session.h"
 #include "settings/sections/settings_premium.h"
@@ -1534,6 +1535,13 @@ void Message::draw(Painter &p, const PaintContext &context) const {
 			}
 		}
 		p.translate(-g.topLeft());
+	}
+
+	if (Lumigram::Sith::IsMarkedDeleted(not_null<const HistoryItem*>(item))) {
+		Lumigram::Sith::PaintDeletedMarker(
+			p,
+			g,
+			Lumigram::Sith::DeletedMarkerColor());
 	}
 
 	p.restoreTextPalette();

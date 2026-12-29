@@ -13,6 +13,7 @@ using "boxes/boxes.style";
 settingsButton: SettingsButton(infoProfileButton) {
 	style: boxTextStyle;
 	padding: margins(60px, 10px, 22px, 10px);
+	height: 26px;
 	iconLeft: 20px;
 }
 settingsButtonRightLabelSpoiler: SettingsButton(settingsButton) {

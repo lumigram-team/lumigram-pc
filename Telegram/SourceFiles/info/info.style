@@ -699,7 +699,14 @@ infoBlockHeaderLabel: FlatLabel(infoProfileStatus) {
 infoBlockHeaderPosition: point(79px, 17px);
 
 infoProfileToggle: Toggle(defaultToggle) {
-	untoggledFg: menuIconFg;
+	untoggledFg: windowBgOver;
+	untoggledBg: menuBg;
+	toggledFg: boxTextFgGood;
+	toggledBg: menuBg;
+	border: 0px;
+	shift: 2px;
+	diameter: 28px;
+	width: 22px;
 }
 infoProfileToggleOver: Toggle(infoProfileToggle) {
 	untoggledFg: menuIconFgOver;

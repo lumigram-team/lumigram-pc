@@ -1724,6 +1724,8 @@ PRIVATE
     settings/sections/settings_notifications.h
     settings/sections/settings_privacy_security.cpp
     settings/sections/settings_privacy_security.h
+    settings/sections/settings_sith.cpp
+    settings/sections/settings_sith.h
     settings/sections/settings_notifications_reactions.cpp
     settings/sections/settings_notifications_reactions.h
     settings/sections/settings_notifications_type.cpp
@@ -1947,6 +1949,8 @@ PRIVATE
     config.h
     logs.cpp
     logs.h
+    lumigram/sith.cpp
+    lumigram/sith.h
     main.cpp
     mainwidget.cpp
     mainwidget.h

@@ -42,6 +42,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "passport/passport_form_controller.h"
 #include "iv/iv_data.h"
 #include "lang/lang_keys.h" // tr::lng_deleted(tr::now) in user name
+#include "lumigram/sith.h"
 #include "data/business/data_business_chatbots.h"
 #include "data/business/data_business_info.h"
 #include "data/business/data_shortcut_messages.h"
@@ -2744,6 +2745,7 @@ void Session::updateEditedMessage(const MTPMessage &data) {
 		Reactions::CheckUnknownForUnread(this, data);
 		return;
 	}
+	Lumigram::Sith::HandleItemEdited(not_null<HistoryItem*>(existing));
 	if (existing->isLocalUpdateMedia() && data.type() == mtpc_message) {
 		updateExistingMessage(data.c_message());
 	}
@@ -2956,6 +2958,9 @@ void Session::processMessagesDeleted(
 		const auto i = list ? list->find(messageId.v) : Messages::iterator();
 		if (list && i != list->end()) {
 			const auto history = i->second->history();
+			if (Lumigram::Sith::HandleItemDeleted(i->second)) {
+				continue;
+			}
 			toDestroy.push_back(i->second);
 			if (!history->chatListMessageKnown()) {
 				historiesToCheck.emplace(history);
@@ -2981,6 +2986,9 @@ void Session::processNonChannelMessagesDeleted(const QVector<MTPint> &data) {
 	for (const auto &messageId : data) {
 		if (const auto item = nonChannelMessage(messageId.v)) {
 			const auto history = item->history();
+			if (Lumigram::Sith::HandleItemDeleted(not_null<HistoryItem*>(item))) {
+				continue;
+			}
 			toDestroy.push_back(item);
 			if (!history->chatListMessageKnown()) {
 				historiesToCheck.emplace(history);

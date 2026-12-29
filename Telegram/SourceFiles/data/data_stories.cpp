@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "main/main_session.h"
 #include "ui/layers/show.h"
 #include "ui/text/text_utilities.h"
+#include "lumigram/sith.h"
 
 namespace Data {
 namespace {
@@ -1227,6 +1228,9 @@ void Stories::loadAround(FullStoryId id, StoriesContext context) {
 
 void Stories::markAsRead(FullStoryId id, bool viewed) {
 	if (id.peer == _owner->session().userPeerId()) {
+		return;
+	}
+	if (Lumigram::Sith::ShouldSuppressStories()) {
 		return;
 	}
 	const auto maybeStory = lookup(id);
