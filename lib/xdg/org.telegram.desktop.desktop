@@ -1,0 +1,22 @@
+[Desktop Entry]
+Name=Lumigram
+Comment=New era of messaging
+TryExec=Lumigram
+Exec=Lumigram -- %U
+Icon=org.telegram.desktop
+Terminal=false
+StartupWMClass=LumigramDesktop
+Type=Application
+Categories=Chat;Network;InstantMessaging;Qt;
+MimeType=x-scheme-handler/tg;x-scheme-handler/tonsite;
+Keywords=tg;chat;im;messaging;messenger;sms;tdesktop;
+Actions=quit;
+DBusActivatable=true
+SingleMainWindow=true
+X-GNOME-UsesNotifications=true
+X-GNOME-SingleWindow=true
+
+[Desktop Action quit]
+Exec=Lumigram -quit
+Name=Quit Lumigram
+Icon=application-exit
