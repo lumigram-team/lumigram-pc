@@ -1,4 +1,5 @@
 #include "plugins/plugin_manager.h"
+#include "base/basic_types.h"
 #include "plugins/lumigram_plugin_api.h"
 #include "plugins/plugin_manifest.h"
 #include "plugins/permission_manager.h"

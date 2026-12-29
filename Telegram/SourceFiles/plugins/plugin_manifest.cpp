@@ -1,4 +1,5 @@
 #include "plugins/plugin_manifest.h"
+#include "base/basic_types.h"
 #include "plugins/lumigram_core_ffi.h"
 
 #include <QtCore/QDir>
