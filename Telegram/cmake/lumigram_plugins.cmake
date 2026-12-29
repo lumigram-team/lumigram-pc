@@ -89,6 +89,8 @@ add_dependencies(lumigram_plugins lumigram_plugin_core_rust)
 target_link_libraries(lumigram_plugins PUBLIC
 	lumigram_plugin_core
 	tdesktop::td_ui
+	tdesktop::td_mtproto
+	desktop-app::lib_tl
 	desktop-app::lib_base
 	desktop-app::lib_ui
 )
