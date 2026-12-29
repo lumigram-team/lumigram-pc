@@ -12,6 +12,7 @@ https://github.com/lumigram-team/lumigram-pc/blob/dev/LEGAL
 #include "settings/settings_builder.h"
 #include "settings/settings_common.h"
 #include "settings/settings_common_session.h"
+#include "settings/sections/settings_main.h"
 #include "ui/boxes/confirm_box.h"
 #include "ui/vertical_list.h"
 #include "ui/widgets/buttons.h"
